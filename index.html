@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" data-contrast="normal" data-focus="normal" data-font="100">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City of Arnold, Missouri — Official Municipal Website Prototype</title>
+  <meta name="description" content="Interactive municipal website redesign prototype for the City of Arnold, Missouri by DynamicDuo LLC. WCAG 2.2 AA compliant, task-oriented resident portal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Prototype Attribution & Accessibility Bar -->
+  <div class="proto-bar" role="region" aria-label="Prototype information and accessibility toolbar">
+    <div class="container proto-bar__inner">
+      <div class="proto-bar__brand">
+        <span class="proto-pill">Interactive Prototype</span>
+        <span>Built by <a href="https://dynamicduo.io" target="_blank" rel="noopener noreferrer">DynamicDuo LLC</a> for the City of Arnold, MO RFP</span>
+      </div>
+      <div class="a11y-toolbar" role="toolbar" aria-label="WCAG 2.2 AA Accessibility Controls">
+        <span class="a11y-label">WCAG 2.2 AA:</span>
+        <div class="a11y-group" role="group" aria-label="Text size">
+          <button type="button" class="a11y-btn is-active" data-font-scale="100" aria-pressed="true" title="Default text size">A</button>
+          <button type="button" class="a11y-btn" data-font-scale="115" aria-pressed="false" title="Large text size">A+</button>
+          <button type="button" class="a11y-btn" data-font-scale="130" aria-pressed="false" title="Extra large text size">A++</button>
+        </div>
+        <button type="button" class="a11y-btn" id="toggle-contrast" aria-pressed="false">High Contrast</button>
+        <button type="button" class="a11y-btn" id="toggle-focus" aria-pressed="false">Focus Rings</button>
+        <button type="button" class="a11y-btn a11y-btn--lang" id="toggle-lang" aria-pressed="false" title="Toggle English / Español preview">Español</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live City Alert Strip -->
+  <div class="alert-strip" id="city-alert" role="status" aria-live="polite">
+    <div class="container alert-strip__inner">
+      <div class="alert-strip__content">
+        <span class="alert-badge" data-i18n="alertBadge">WINTER ADVISORY</span>
+        <p class="alert-text" data-i18n="alertText">
+          <strong>Snow &amp; Ice Emergency Plan Active:</strong> Primary routes on Jeffco Blvd &amp; Richardson Rd are treated first. Administrative offices closed Dec 24–25 for the holiday.
+        </p>
+      </div>
+      <div class="alert-strip__actions">
+        <button type="button" class="alert-link" id="open-alert-modal" data-i18n="alertDetails">View Snow Routes &amp; Sign Up</button>
+        <button type="button" class="alert-dismiss" id="dismiss-alert" aria-label="Dismiss city alert">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header & Navigation -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#home" class="city-brand" data-nav="home" aria-label="City of Arnold, Missouri Home">
+        <div class="city-seal" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+            <rect width="48" height="48" rx="10" fill="#163A63"/>
+            <path d="M8 31C13 27 18 27 24 31C30 35 35 35 40 31" stroke="#C99738" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M10 36C14.5 33 19 33 24 36C29 39 33.5 39 38 36" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+            <path d="M24 10L34 18V26H14V18L24 10Z" stroke="#F8FAFC" stroke-width="2.2" stroke-linejoin="round"/>
+            <rect x="21" y="20" width="6" height="6" fill="#C99738"/>
+          </svg>
+        </div>
+        <div class="city-brand__text">
+          <span class="city-brand__name">City of Arnold</span>
+          <span class="city-brand__sub" data-i18n="citySub">Missouri &bull; Est. 1972 &bull; Meramec Riverfront</span>
+        </div>
+      </a>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav">
+        <span>Menu</span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-tab is-active" data-nav="home" aria-current="page" data-i18n="navHome">Resident Portal</button>
+        <button type="button" class="nav-tab" data-nav="departments" data-i18n="navDepts">Departments &amp; Services</button>
+        <button type="button" class="nav-tab" data-nav="agendas" data-i18n="navAgendas">Agendas &amp; Notices</button>
+        <button type="button" class="nav-tab" data-nav="forms" data-i18n="navForms">Online Forms &amp; Permits</button>
+        <button type="button" class="nav-tab nav-tab--cms" data-nav="cms" data-i18n="navCms">Staff CMS Preview</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" tabindex="-1">
+
+    <!-- ==================== VIEW 1: RESIDENT PORTAL HOME ==================== -->
+    <section class="view-section is-active" id="view-home" aria-labelledby="hero-heading">
+      <div class="hero">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="hero__eyebrow" data-i18n="heroEyebrow">Official Municipal Portal &bull; Jefferson County, Missouri</p>
+            <h1 id="hero-heading" data-i18n="heroTitle">A Great Place to Live, Work &amp; Play for a Lifetime.</h1>
+            <p class="hero__lead" data-i18n="heroLead">
+              Find City services, pay sewer or trash bills, explore Arnold Recreation Center programs, review City Council agendas, and submit service requests in seconds.
+            </p>
+
+            <!-- Smart Global Search -->
+            <div class="global-search" role="search">
+              <label for="global-search-input" class="sr-only">Search City of Arnold departments, forms, ordinances, and agendas</label>
+              <div class="global-search__box">
+                <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+                </svg>
+                <input
+                  type="search"
+                  id="global-search-input"
+                  class="global-search__input"
+                  placeholder="Search permits, sewer bill, Council agendas, Rec Center, snow routes..."
+                  autocomplete="off"
+                  aria-controls="global-search-results"
+                  aria-expanded="false"
+                />
+                <button type="button" class="global-search__clear" id="global-search-clear" hidden aria-label="Clear search">&times;</button>
+              </div>
+              <div class="search-chips" aria-label="Popular searches">
+                <span class="search-chips__label" data-i18n="popularLabel">Popular:</span>
+                <button type="button" class="chip" data-search-term="Sewer">Sewer &amp; Trash Bill</button>
+                <button type="button" class="chip" data-search-term="Permit">Building Permit</button>
+                <button type="button" class="chip" data-search-term="Rec Center">Arnold Rec Center</button>
+                <button type="button" class="chip" data-search-term="Council">City Council Agenda</button>
+                <button type="button" class="chip" data-search-term="Sunshine">Sunshine Law</button>
+              </div>
+              <div class="search-dropdown" id="global-search-results" role="listbox" hidden></div>
+            </div>
+          </div>
+
+          <aside class="hero__card" aria-label="City Hall Quick Information">
+            <div class="hero__card-header">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>City Hall &amp; Civic Snapshot</span>
+            </div>
+            <dl class="city-facts">
+              <div>
+                <dt>City Hall Address</dt>
+                <dd>2101 Jeffco Blvd, Arnold, MO 63010</dd>
+              </div>
+              <div>
+                <dt>Main Telephone</dt>
+                <dd>(636) 296-2100 &bull; (636) 282-6600</dd>
+              </div>
+              <div>
+                <dt>Regular Hours</dt>
+                <dd>Mon–Fri, 8:00 AM – 4:30 PM CT</dd>
+              </div>
+              <div>
+                <dt>Next Council Meeting</dt>
+                <dd>Thu, Jan 7, 2027 &bull; 7:00 PM CT</dd>
+              </div>
+            </dl>
+            <div class="hero__card-actions">
+              <button type="button" class="btn btn--gold btn--sm" data-nav="forms" data-form-tab="request">Report a Concern</button>
+              <button type="button" class="btn btn--outline-light btn--sm" id="open-pay-modal">Quick Bill Pay</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Top Resident Tasks -->
+      <div class="section container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" data-i18n="tasksEyebrow">Task-Oriented Services</p>
+            <h2 data-i18n="tasksTitle">Top Resident &amp; Business Tasks</h2>
+          </div>
+          <button type="button" class="link-btn" data-nav="departments">Browse all 7 departments &rarr;</button>
+        </div>
+
+        <div class="tasks-grid">
+          <article class="task-card">
+            <div class="task-card__icon" aria-hidden="true">&#128179;</div>
+            <h3 data-i18n="task1Title">Pay Sewer &amp; Trash Bill</h3>
+            <p data-i18n="task1Desc">Secure online utility billing, autopay enrollment, and balance lookup for residential and commercial accounts.</p>
+            <button type="button" class="task-card__cta" id="cta-pay-bill">Launch Utility Pay &rarr;</button>
+          </article>
+
+          <article class="task-card">
+            <div class="task-card__icon" aria-hidden="true">&#127946;</div>
+            <h3 data-i18n="task2Title">Arnold Rec Center Passes</h3>
+            <p data-i18n="task2Desc">Indoor/outdoor aquatics, fitness memberships, Pickleball, Little Shooters youth sports, and room rentals.</p>
+            <button type="button" class="task-card__cta" data-nav="departments" data-dept="parks">Explore Parks &amp; Rec &rarr;</button>
+          </article>
+
+          <article class="task-card">
+            <div class="task-card__icon" aria-hidden="true">&#128736;</div>
+            <h3 data-i18n="task3Title">Report a Concern (MyGov)</h3>
+            <p data-i18n="task3Desc">Submit street repairs, snow clearing, streetlight outages, stormwater issues, or code concerns with live tracking.</p>
+            <button type="button" class="task-card__cta" data-nav="forms" data-form-tab="request">Start Service Request &rarr;</button>
+          </article>
+
+          <article class="task-card">
+            <div class="task-card__icon" aria-hidden="true">&#128220;</div>
+            <h3 data-i18n="task4Title">City Council Agendas</h3>
+            <p data-i18n="task4Desc">Searchable agendas, minutes, ordinances, public hearing notices, and packets for all City boards.</p>
+            <button type="button" class="task-card__cta" data-nav="agendas">Open Agendas Center &rarr;</button>
+          </article>
+
+          <article class="task-card">
+            <div class="task-card__icon" aria-hidden="true">&#127959;</div>
+            <h3 data-i18n="task5Title">Building Permits &amp; Licenses</h3>
+            <p data-i18n="task5Desc">Interactive permit checklist wizard for residential decks, remodels, commercial builds, and business licenses.</p>
+            <button type="button" class="task-card__cta" data-nav="forms" data-form-tab="checklists" data-checklist="building">Open Permit Wizard &rarr;</button>
+          </article>
+
+          <article class="task-card">
+            <div class="task-card__icon" aria-hidden="true">&#127795;</div>
+            <h3 data-i18n="task6Title">Farmers Market &amp; Parks</h3>
+            <p data-i18n="task6Desc">Arnold City Park, Pomme Creek Golf Course tee times, Farmers Market vendor info, and pavilion rentals.</p>
+            <button type="button" class="task-card__cta" data-nav="forms" data-form-tab="checklists" data-checklist="pavilion">Reserve a Pavilion &rarr;</button>
+          </article>
+        </div>
+      </div>
+
+      <!-- News & Upcoming Events -->
+      <div class="section section--tinted">
+        <div class="container news-events-grid">
+          <!-- News Column -->
+          <div>
+            <div class="section-header section-header--compact">
+              <div>
+                <p class="eyebrow">City Communications</p>
+                <h2>Latest News &amp; Public Notices</h2>
+              </div>
+              <button type="button" class="link-btn" id="open-subscribe-modal">Email Alerts &rarr;</button>
+            </div>
+            <div class="news-list" id="home-news-list"></div>
+          </div>
+
+          <!-- Events Column -->
+          <div>
+            <div class="section-header section-header--compact">
+              <div>
+                <p class="eyebrow">Community Calendar</p>
+                <h2>Upcoming Meetings &amp; Events</h2>
+              </div>
+            </div>
+            <div class="filter-pills" id="event-filter-pills" role="group" aria-label="Filter upcoming events">
+              <button type="button" class="pill is-active" data-event-cat="all">All</button>
+              <button type="button" class="pill" data-event-cat="Government">Meetings</button>
+              <button type="button" class="pill" data-event-cat="Parks & Rec">Parks &amp; Rec</button>
+              <button type="button" class="pill" data-event-cat="Community">Community</button>
+            </div>
+            <div class="events-list" id="home-events-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Civic Metrics / Transparency Band -->
+      <div class="section container">
+        <div class="transparency-band">
+          <div class="transparency-band__copy">
+            <p class="eyebrow eyebrow--gold">Built for Open Municipal Government</p>
+            <h2>Connected to Arnold's Existing Municipal Systems</h2>
+            <p>Designed to unify MyGov permitting, eCode360 municipal code, Jefferson County GIS mapping, online utility &amp; court payments, and Recreation Center registration under one WCAG 2.2 AA resident experience.</p>
+          </div>
+          <div class="transparency-band__stats">
+            <div class="stat-box">
+              <span class="stat-box__num">7</span>
+              <span class="stat-box__label">Municipal Departments</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box__num">WCAG 2.2</span>
+              <span class="stat-box__label">Level AA Conformance</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box__num">100%</span>
+              <span class="stat-box__label">City Data Ownership</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: DEPARTMENTS & SERVICES HUB ==================== -->
+    <section class="view-section" id="view-departments" aria-labelledby="depts-heading" hidden>
+      <div class="page-banner">
+        <div class="container">
+          <p class="eyebrow eyebrow--light">Municipal Directory</p>
+          <h1 id="depts-heading">Departments &amp; Services Hub</h1>
+          <p class="page-banner__lead">Direct contacts, office hours, online forms, and service guides across all City of Arnold departments.</p>
+        </div>
+      </div>
+
+      <div class="section container dept-layout">
+        <aside class="dept-sidebar" aria-label="Select a City department">
+          <h2 class="dept-sidebar__title">Select Department</h2>
+          <div class="dept-nav" id="dept-nav" role="tablist" aria-orientation="vertical"></div>
+        </aside>
+
+        <div class="dept-detail" id="dept-detail" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: AGENDAS, MINUTES & PUBLIC NOTICES ==================== -->
+    <section class="view-section" id="view-agendas" aria-labelledby="agendas-heading" hidden>
+      <div class="page-banner">
+        <div class="container">
+          <p class="eyebrow eyebrow--light">Public Meetings &amp; Records</p>
+          <h1 id="agendas-heading">Agendas, Minutes &amp; Public Notices Center</h1>
+          <p class="page-banner__lead">Searchable records for City Council (1st &amp; 3rd Thursdays, 7:00 PM CT), Planning Commission, Board of Adjustment, and Parks &amp; Recreation Board.</p>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="filter-bar" role="region" aria-label="Filter agendas and notices">
+          <div class="filter-field filter-field--grow">
+            <label for="agenda-search">Keyword, Ordinance, or Bill #</label>
+            <input type="search" id="agenda-search" placeholder="e.g., Jeffco Blvd, snow removal, rezoning, budget, Bill 2914..." />
+          </div>
+          <div class="filter-field">
+            <label for="agenda-board">Board / Commission</label>
+            <select id="agenda-board">
+              <option value="all">All Boards &amp; Commissions</option>
+              <option value="City Council">City Council</option>
+              <option value="Planning Commission">Planning Commission</option>
+              <option value="Board of Adjustment">Board of Adjustment</option>
+              <option value="Parks & Recreation Board">Parks &amp; Recreation Board</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="agenda-year">Year</label>
+            <select id="agenda-year">
+              <option value="all">All Years</option>
+              <option value="2027">2027</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="agenda-type">Document Type</label>
+            <select id="agenda-type">
+              <option value="all">All Types</option>
+              <option value="Agenda">Agenda</option>
+              <option value="Minutes">Minutes</option>
+              <option value="Public Notice">Public Hearing Notice</option>
+              <option value="Ordinance">Ordinance</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <span id="agenda-count" aria-live="polite">Showing records</span>
+          <button type="button" class="link-btn" id="reset-agenda-filters">Reset filters</button>
+        </div>
+
+        <div class="agenda-list" id="agenda-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: ONLINE FORMS & SERVICE REQUEST CENTER ==================== -->
+    <section class="view-section" id="view-forms" aria-labelledby="forms-heading" hidden>
+      <div class="page-banner">
+        <div class="container">
+          <p class="eyebrow eyebrow--light">Digital Service Delivery</p>
+          <h1 id="forms-heading">Online Forms &amp; Service Request Center</h1>
+          <p class="page-banner__lead">Submit a tracked resident service request (MyGov-integrated) or use our interactive permit, license, Sunshine Law, and pavilion rental wizards.</p>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="subtabs" role="tablist" aria-label="Forms Center sections">
+          <button type="button" class="subtab is-active" id="tab-btn-request" data-form-subtab="request" role="tab" aria-selected="true">
+            1. Multi-Step Service Request
+          </button>
+          <button type="button" class="subtab" id="tab-btn-checklists" data-form-subtab="checklists" role="tab" aria-selected="false">
+            2. Permit, License &amp; Records Wizards
+          </button>
+        </div>
+
+        <!-- Subtab 1: Multi-Step Resident Service Request -->
+        <div class="subtab-panel is-active" id="panel-request" role="tabpanel">
+          <div class="wizard-card">
+            <ol class="stepper" id="req-stepper" aria-label="Service request progress">
+              <li class="stepper__step is-active" data-step="1"><span>1</span> Category</li>
+              <li class="stepper__step" data-step="2"><span>2</span> Location &amp; Details</li>
+              <li class="stepper__step" data-step="3"><span>3</span> Contact</li>
+              <li class="stepper__step" data-step="4"><span>4</span> Confirmation</li>
+            </ol>
+
+            <form id="service-request-form" novalidate>
+              <!-- Step 1 -->
+              <div class="wizard-step is-active" data-wizard-step="1">
+                <h2>What would you like to report or request?</h2>
+                <p class="muted">Requests route automatically to the responsible Arnold department with SLA tracking.</p>
+                <div class="category-grid" id="request-category-grid" role="radiogroup" aria-label="Service request category"></div>
+                <div class="form-row">
+                  <label for="req-urgency">Urgency Level</label>
+                  <select id="req-urgency">
+                    <option value="Routine (3–5 business days)">Routine — Standard municipal queue (3–5 business days)</option>
+                    <option value="Priority (24–48 hours)">Priority — Active hazard or service disruption (24–48 hours)</option>
+                    <option value="Winter Weather / Road Safety">Winter Weather / Road Safety — Public Works dispatch</option>
+                  </select>
+                </div>
+                <div class="wizard-actions">
+                  <button type="button" class="btn btn--primary" id="req-next-1">Continue to Location &rarr;</button>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="wizard-step" data-wizard-step="2" hidden>
+                <h2>Location &amp; Issue Details</h2>
+                <div class="form-grid-2">
+                  <div class="form-row">
+                    <label for="req-address">Street Address or Nearest Intersection <span class="req">*</span></label>
+                    <input type="text" id="req-address" placeholder="e.g., 2101 Jeffco Blvd or Richardson Rd &amp; Vogel Rd" required />
+                  </div>
+                  <div class="form-row">
+                    <label for="req-ward">City Ward (Optional)</label>
+                    <select id="req-ward">
+                      <option value="Auto-detect via GIS">Auto-detect from address (GIS)</option>
+                      <option value="Ward 1">Ward 1</option>
+                      <option value="Ward 2">Ward 2</option>
+                      <option value="Ward 3">Ward 3</option>
+                      <option value="Ward 4">Ward 4</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label for="req-desc">Describe the issue <span class="req">*</span></label>
+                  <textarea id="req-desc" rows="4" placeholder="Include landmarks, approximate size, or safety notes so crews can respond efficiently..." required></textarea>
+                </div>
+                <div class="form-row">
+                  <label for="req-photo">Attach Photo (Optional — Demo Mode)</label>
+                  <input type="file" id="req-photo" accept="image/*" />
+                </div>
+                <p class="form-error" id="req-err-2" role="alert" hidden></p>
+                <div class="wizard-actions">
+                  <button type="button" class="btn btn--ghost" id="req-prev-2">&larr; Back</button>
+                  <button type="button" class="btn btn--primary" id="req-next-2">Continue to Contact &rarr;</button>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="wizard-step" data-wizard-step="3" hidden>
+                <h2>Contact &amp; Status Notifications</h2>
+                <label class="checkbox-row">
+                  <input type="checkbox" id="req-anon" />
+                  <span>Submit anonymously (you will still receive a tracking number on screen)</span>
+                </label>
+                <div class="form-grid-2" id="req-contact-fields">
+                  <div class="form-row">
+                    <label for="req-name">Full Name</label>
+                    <input type="text" id="req-name" placeholder="Jane Doe" />
+                  </div>
+                  <div class="form-row">
+                    <label for="req-email">Email Address</label>
+                    <input type="email" id="req-email" placeholder="resident@example.com" />
+                  </div>
+                  <div class="form-row">
+                    <label for="req-phone">Phone Number</label>
+                    <input type="tel" id="req-phone" placeholder="(636) 555-0142" />
+                  </div>
+                  <div class="form-row">
+                    <label for="req-notify">Notification Preference</label>
+                    <select id="req-notify">
+                      <option value="Email updates">Email status updates</option>
+                      <option value="SMS + Email">SMS text + Email updates</option>
+                      <option value="Portal only">No notifications (track via ID)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="wizard-actions">
+                  <button type="button" class="btn btn--ghost" id="req-prev-3">&larr; Back</button>
+                  <button type="submit" class="btn btn--gold">Submit Service Request</button>
+                </div>
+              </div>
+
+              <!-- Step 4: Confirmation -->
+              <div class="wizard-step" data-wizard-step="4" hidden>
+                <div class="confirmation-box" id="req-confirmation"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Subtab 2: Interactive Permit, License, Sunshine Law & Pavilion Wizards -->
+        <div class="subtab-panel" id="panel-checklists" role="tabpanel" hidden>
+          <div class="checklist-tabs" id="checklist-tabs" role="tablist" aria-label="Permit and form wizards">
+            <button type="button" class="pill is-active" data-cl="building" role="tab" aria-selected="true">Building Permit</button>
+            <button type="button" class="pill" data-cl="business" role="tab" aria-selected="false">Business License</button>
+            <button type="button" class="pill" data-cl="sunshine" role="tab" aria-selected="false">Sunshine Law / Public Records</button>
+            <button type="button" class="pill" data-cl="pavilion" role="tab" aria-selected="false">Park Pavilion Rental</button>
+          </div>
+          <div class="wizard-card" id="checklist-wizard-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: STAFF CMS & INTEGRATIONS PREVIEW ==================== -->
+    <section class="view-section" id="view-cms" aria-labelledby="cms-heading" hidden>
+      <div class="page-banner">
+        <div class="container">
+          <p class="eyebrow eyebrow--light">RFP Section 3.C &amp; 3.E Demonstration</p>
+          <h1 id="cms-heading">Staff CMS Usability &amp; Accessibility Monitor</h1>
+          <p class="page-banner__lead">Preview how authorized City of Arnold staff manage content independently with role-based permissions, approval workflows, automated expiration, and built-in WCAG 2.2 AA checks.</p>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="cms-role-bar">
+          <div>
+            <strong>Active Staff Role Preview:</strong>
+            <span class="muted">Switch roles to test departmental editing privileges and centralized PIO oversight.</span>
+          </div>
+          <div class="filter-pills" id="cms-role-switcher" role="group" aria-label="Switch CMS staff role">
+            <button type="button" class="pill is-active" data-cms-role="pio">Public Information Officer (Admin)</button>
+            <button type="button" class="pill" data-cms-role="parks">Parks &amp; Rec Editor</button>
+            <button type="button" class="pill" data-cms-role="pw">Public Works Editor</button>
+          </div>
+        </div>
+
+        <div class="cms-grid">
+          <div class="cms-panel">
+            <div class="cms-panel__head">
+              <h2>Content Approval &amp; Review Queue</h2>
+              <span class="badge badge--blue" id="cms-role-badge">Full Publish &amp; Audit Control</span>
+            </div>
+            <div id="cms-queue-list"></div>
+          </div>
+
+          <div class="cms-panel">
+            <div class="cms-panel__head">
+              <h2>Automated WCAG 2.2 AA &amp; Link Health</h2>
+              <span class="badge badge--green">99.4% Pass Rate</span>
+            </div>
+            <div class="health-metrics">
+              <div class="health-row">
+                <span>WCAG 2.2 AA Contrast &amp; ARIA</span>
+                <strong class="text-ok">142 / 142 pages pass</strong>
+              </div>
+              <div class="health-row">
+                <span>Broken Internal &amp; External Links</span>
+                <strong class="text-ok">0 broken links</strong>
+              </div>
+              <div class="health-row">
+                <span>Content Expiring Within 30 Days</span>
+                <strong class="text-warn">2 items flagged for review</strong>
+              </div>
+              <div class="health-row">
+                <span>MFA Enforced on Staff Accounts</span>
+                <strong class="text-ok">100% (18 active editors)</strong>
+              </div>
+            </div>
+
+            <h3 class="cms-subhead">Connected Municipal Integrations</h3>
+            <ul class="integration-list">
+              <li><strong>MyGov Portal:</strong> Direct API / deep-linked service requests &amp; permitting</li>
+              <li><strong>Municipal Code (eCode360):</strong> Unified site search &amp; ordinance links</li>
+              <li><strong>Online Payments:</strong> Sewer/trash, permits, court &amp; Rec Center checkout</li>
+              <li><strong>GIS Mapping:</strong> Ward lookup, snow route map &amp; park facilities</li>
+              <li><strong>Employment Portal:</strong> Open City positions &amp; online job applications</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Slide-Over Drawer for Agenda / Packet Preview -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="agenda-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer__header">
+      <div>
+        <span class="badge badge--gold" id="drawer-board-badge">City Council</span>
+        <h2 id="drawer-title">Meeting Agenda</h2>
+      </div>
+      <button type="button" class="icon-close" id="close-drawer" aria-label="Close agenda preview">&times;</button>
+    </div>
+    <div class="drawer__body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Modal for Quick Bill Pay / Snow Alerts / Email Subscriptions -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden></div>
+  <div class="modal" id="app-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal__header">
+      <h2 id="modal-title">City Service</h2>
+      <button type="button" class="icon-close" id="close-modal" aria-label="Close dialog">&times;</button>
+    </div>
+    <div class="modal__body" id="modal-body"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="footer-heading">City of Arnold, Missouri</h2>
+        <p>City Hall &bull; 2101 Jeffco Boulevard<br />Arnold, Missouri 63010</p>
+        <p>Main: (636) 296-2100 &bull; (636) 282-6600<br />Boards &amp; Commissions: (636) 296-5940</p>
+      </div>
+      <div>
+        <h3 class="footer-subheading">Quick Links</h3>
+        <ul class="footer-links">
+          <li><button type="button" class="footer-link-btn" data-nav="departments">Departments &amp; Directory</button></li>
+          <li><button type="button" class="footer-link-btn" data-nav="agendas">Agendas, Minutes &amp; Ordinances</button></li>
+          <li><button type="button" class="footer-link-btn" data-nav="forms" data-form-tab="request">Report a Concern (MyGov)</button></li>
+          <li><button type="button" class="footer-link-btn" data-nav="forms" data-form-tab="checklists" data-checklist="sunshine">Missouri Sunshine Law Request</button></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-subheading">Accessibility &amp; Ownership</h3>
+        <p>Designed for WCAG 2.2 Level AA conformance, ADA Title II compliance, and 100% City of Arnold ownership of all content, code, and domain assets.</p>
+        <p class="footer-proto-note">Interactive Prototype prepared by <a href="https://dynamicduo.io" target="_blank" rel="noopener noreferrer">DynamicDuo LLC</a> &bull; December 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
