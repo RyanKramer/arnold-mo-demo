@@ -264,25 +264,119 @@
   });
 
   // ---------- View 2: Departments Hub ----------
+  function renderRecCenter() {
+    const rc = D.recCenter;
+    const progCat = state.recProgCat || "All";
+    const resType = state.recResType || "resident";
+    const planType = state.recPlanType || "family";
+    const rates = rc.membershipRates[resType];
+    const monthly = rates[planType].monthly;
+    const annual = rates[planType].annual;
+    const filteredProgs = progCat === "All" ? rc.programs : rc.programs.filter(p => p.category === progCat);
+
+    $("#dept-detail").innerHTML =
+      '<div class="dept-head">' +
+        '<div><span class="badge badge--gold">Featured Parks &amp; Rec Facility</span><h2>' + esc(rc.name) + '</h2><p class="muted">' + esc(rc.lead) + '</p></div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+          '<button type="button" class="btn btn--primary btn--sm" data-nav="forms" data-form-tab="checklists" data-checklist="pavilion">Reserve Pavilion / Room</button>' +
+          '<button type="button" class="btn btn--ghost btn--sm" data-select-dept="parks">&larr; Parks &amp; Rec Dept</button>' +
+        '</div>' +
+      '</div>' +
+      '<p>' + esc(rc.summary) + '</p>' +
+      '<div class="dept-contact-grid">' +
+        '<div class="info-tile"><span>Front Desk</span><strong>' + esc(rc.phone) + '</strong></div>' +
+        '<div class="info-tile"><span>Facility Address</span><strong>' + esc(rc.address) + '</strong></div>' +
+        '<div class="info-tile"><span>Operating Hours</span><strong>' + esc(rc.hours) + '</strong></div>' +
+      '</div>' +
+      '<h3>Facility Amenities</h3>' +
+      '<div class="rec-amenities">' +
+        rc.amenities.map(a => '<div class="rec-amenity"><h4>' + esc(a.title) + '</h4><p>' + esc(a.desc) + '</p></div>').join("") +
+      '</div>' +
+      '<div class="rec-calc">' +
+        '<h3>Illustrative Membership &amp; Day-Pass Estimator</h3>' +
+        '<p class="muted" style="margin:0 0 12px">Arnold residents living within city limits receive discounted rates (proof of residency verified at the Rec Center desk).</p>' +
+        '<div class="form-grid-2">' +
+          '<div class="form-row"><label for="rc-res-select">Residency Status</label><select id="rc-res-select">' +
+            '<option value="resident"' + (resType === "resident" ? " selected" : "") + '>Arnold City Resident</option>' +
+            '<option value="nonresident"' + (resType === "nonresident" ? " selected" : "") + '>Non-Resident</option>' +
+          '</select></div>' +
+          '<div class="form-row"><label for="rc-plan-select">Membership Tier</label><select id="rc-plan-select">' +
+            '<option value="individual"' + (planType === "individual" ? " selected" : "") + '>Individual Adult</option>' +
+            '<option value="family"' + (planType === "family" ? " selected" : "") + '>Household / Family</option>' +
+            '<option value="senior"' + (planType === "senior" ? " selected" : "") + '>Senior (60+)</option>' +
+          '</select></div>' +
+        '</div>' +
+        '<div class="rec-calc__result">' +
+          '<div><span class="muted">Estimated Rate (Illustrative)</span><br><strong>$' + monthly + '/mo</strong> or <strong>$' + annual + '/year</strong> &bull; Day Pass: <strong>$' + rates.dayPass + '</strong></div>' +
+          '<button type="button" class="btn btn--gold btn--sm" id="rc-pass-btn">Preview Pass Inquiry</button>' +
+        '</div>' +
+        '<p id="rc-pass-msg" class="text-ok" style="margin:8px 0 0;font-weight:600"></p>' +
+      '</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:20px">' +
+        '<h3 style="margin:0">Seasonal Programs &amp; Leagues</h3>' +
+        '<div class="checklist-tabs" style="margin:0">' +
+          ["All", "Aquatics", "Youth Sports", "Adult Fitness", "Community"].map(c =>
+            '<button type="button" class="pill ' + (progCat === c ? "is-active" : "") + '" data-rec-cat="' + c + '">' + c + '</button>'
+          ).join("") +
+        '</div>' +
+      '</div>' +
+      '<div class="rec-program-grid">' +
+        filteredProgs.map(p =>
+          '<div class="rec-program-card">' +
+            '<div><span class="badge badge--blue">' + esc(p.category) + '</span> <span class="badge badge--gold">' + esc(p.spots) + '</span></div>' +
+            '<h4>' + esc(p.title) + '</h4>' +
+            '<p><strong>Schedule:</strong> ' + esc(p.schedule) + '</p>' +
+            '<p><strong>Fee:</strong> ' + esc(p.fee) + '</p>' +
+          '</div>'
+        ).join("") +
+      '</div>';
+
+    $("#rc-res-select").addEventListener("change", (e) => { state.recResType = e.target.value; renderRecCenter(); });
+    $("#rc-plan-select").addEventListener("change", (e) => { state.recPlanType = e.target.value; renderRecCenter(); });
+    $("#rc-pass-btn").addEventListener("click", () => {
+      $("#rc-pass-msg").textContent = "Pass inquiry summary prepared (" + (resType === "resident" ? "Resident" : "Non-Resident") + " " + planType + " tier). Bring photo ID to 1695 Missouri State Rd or call (636) 282-2380.";
+    });
+    $$("[data-rec-cat]", $("#dept-detail")).forEach(b => b.addEventListener("click", () => {
+      state.recProgCat = b.dataset.recCat;
+      renderRecCenter();
+    }));
+    $$("[data-select-dept]", $("#dept-detail")).forEach(b => b.addEventListener("click", () => {
+      state.deptId = b.dataset.selectDept;
+      renderDepartments();
+    }));
+  }
+
   function renderDepartments() {
-    $("#dept-nav").innerHTML = D.departments.map(d =>
+    const deptButtons = D.departments.map(d =>
       '<button type="button" class="dept-btn ' + (d.id === state.deptId ? "is-active" : "") + '" role="tab" aria-selected="' + (d.id === state.deptId) + '" data-select-dept="' + d.id + '">' +
       '<span aria-hidden="true">' + d.icon + '</span><span>' + esc(d.name) + '</span></button>'
     ).join("");
+    const recButton =
+      '<button type="button" class="dept-btn dept-btn--featured ' + (state.deptId === "rec-center" ? "is-active" : "") + '" role="tab" aria-selected="' + (state.deptId === "rec-center") + '" data-select-dept="rec-center">' +
+      '<span aria-hidden="true">🏊</span><span>Arnold Recreation Center</span></button>';
 
-    $$("[data-select-dept]").forEach(btn => {
+    $("#dept-nav").innerHTML = deptButtons + recButton;
+
+    $$("[data-select-dept]", $("#dept-nav")).forEach(btn => {
       btn.addEventListener("click", () => {
         state.deptId = btn.dataset.selectDept;
         renderDepartments();
       });
     });
 
+    if (state.deptId === "rec-center") {
+      renderRecCenter();
+      return;
+    }
+
     const dept = D.departments.find(d => d.id === state.deptId) || D.departments[0];
+    const extra = (D.deptExtras && D.deptExtras[dept.id]) || null;
     const quickButtons = dept.quickForms.map(f => {
+      if (f.modal === "pay") return '<button type="button" class="btn btn--gold btn--sm" data-nav="forms" data-form-tab="billpay">' + esc(f.label) + '</button>';
       if (f.modal) return '<button type="button" class="btn btn--gold btn--sm" data-open-modal="' + f.modal + '">' + esc(f.label) + '</button>';
       if (f.nav) return '<button type="button" class="btn btn--primary btn--sm" data-nav="' + f.nav + '">' + esc(f.label) + '</button>';
       return '<button type="button" class="btn btn--primary btn--sm" data-nav="forms" data-form-tab="' + f.tab + '"' + (f.checklist ? ' data-checklist="' + f.checklist + '"' : '') + '>' + esc(f.label) + '</button>';
-    }).join("");
+    }).join("") + (dept.id === "parks" ? '<button type="button" class="btn btn--gold btn--sm" data-select-dept="rec-center">Open Arnold Rec Center &rarr;</button>' : '');
 
     $("#dept-detail").innerHTML =
       '<div class="dept-head">' +
@@ -295,6 +389,14 @@
         '<div class="info-tile"><span>Location</span><strong>' + esc(dept.address) + '</strong></div>' +
         '<div class="info-tile"><span>Office Hours</span><strong>' + esc(dept.hours) + '</strong></div>' +
       '</div>' +
+      (extra ? (
+        '<div class="dept-metrics">' +
+          extra.metrics.map(m => '<div class="dept-metric"><span>' + esc(m.label) + '</span><strong>' + esc(m.value) + '</strong></div>').join("") +
+        '</div>' +
+        '<div class="dept-divisions">' +
+          extra.divisions.map(v => '<div class="division-card"><h4>' + esc(v.title) + '</h4><p>' + esc(v.desc) + '</p></div>').join("") +
+        '</div>'
+      ) : '') +
       '<div class="dept-two-col">' +
         '<div><h3>Core Services &amp; Programs</h3><ul class="service-list">' +
           dept.services.map(s => '<li>' + esc(s) + '</li>').join("") +
@@ -305,6 +407,10 @@
       '</div>';
 
     $$("[data-open-modal]", $("#dept-detail")).forEach(b => b.addEventListener("click", () => openModal(b.dataset.openModal)));
+    $$("[data-select-dept]", $("#dept-detail")).forEach(b => b.addEventListener("click", () => {
+      state.deptId = b.dataset.selectDept;
+      renderDepartments();
+    }));
   }
 
   // ---------- View 3: Agendas, Minutes & Public Notices ----------
@@ -368,14 +474,16 @@
   function openAgendaDrawer(id) {
     const a = D.agendas.find(x => x.id === id);
     if (!a) return;
+    const ax = (D.agendaExtras && D.agendaExtras[a.id]) || null;
     $("#drawer-board-badge").textContent = a.board + " • " + a.type;
     $("#drawer-title").textContent = a.title;
     $("#drawer-body").innerHTML =
       '<div class="info-tile" style="margin-bottom:16px">' +
         '<span>Meeting Details</span>' +
         '<strong>' + esc(a.date) + ' &bull; ' + esc(a.location) + '</strong>' +
-        '<div class="muted" style="margin-top:4px">Reference: ' + esc(a.ref) + ' &bull; Accessible WCAG 2.2 AA Tagged Packet</div>' +
+        '<div class="muted" style="margin-top:4px">Reference: ' + esc(a.ref) + (ax ? ' &bull; ' + esc(ax.packetPages) + '<span class="vote-pill">' + esc(ax.voteStatus) + '</span>' : '') + '</div>' +
       '</div>' +
+      (ax ? '<div class="packet-memo"><strong>Staff Memo Highlight:</strong> ' + esc(ax.staffMemo) + '</div>' : '') +
       '<p>' + esc(a.summary) + '</p>' +
       '<h3>Agenda Items &amp; Staff Notes</h3>' +
       a.items.map(it =>
@@ -414,6 +522,7 @@
     });
     $("#panel-request").hidden = tab !== "request";
     $("#panel-checklists").hidden = tab !== "checklists";
+    if ($("#panel-billpay")) $("#panel-billpay").hidden = tab !== "billpay";
   }
 
   $$("[data-form-subtab]").forEach(btn => {
@@ -755,8 +864,7 @@
   }
   $("#close-modal").addEventListener("click", closeModal);
   $("#modal-backdrop").addEventListener("click", closeModal);
-  $("#open-pay-modal").addEventListener("click", () => openModal("pay"));
-  $("#cta-pay-bill").addEventListener("click", () => openModal("pay"));
+  // Quick Bill Pay triggers route directly to #view-forms billpay subtab via data-nav
   $("#open-alert-modal").addEventListener("click", () => openModal("snow"));
   $("#open-subscribe-modal").addEventListener("click", () => openModal("subscribe"));
 
@@ -766,6 +874,59 @@
       closeModal();
     }
   });
+
+
+  // ---------- Quick Bill Pay Walkthrough & Resident Alert Signup ----------
+  function renderBillLedger() {
+    const sel = $("#bp-sample-acct");
+    const ledger = $("#bp-ledger");
+    if (!sel || !ledger || !D.billAccounts) return;
+    const acct = D.billAccounts[sel.value];
+    if (!acct) return;
+    const total = acct.lines.reduce((s, l) => s + l.amount, 0);
+    ledger.innerHTML =
+      '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px">' +
+        '<div><strong>' + esc(acct.address) + '</strong><br><span class="muted">Cycle: ' + esc(acct.cycle) + '</span></div>' +
+        '<div><span class="badge badge--blue">Due ' + esc(acct.dueDate) + '</span></div>' +
+      '</div>' +
+      acct.lines.map(l => '<div class="bill-line"><span>' + esc(l.label) + '</span><span>$' + l.amount.toFixed(2) + '</span></div>').join("") +
+      '<div class="bill-line"><span>Total Balance Due (Illustrative)</span><span>$' + total.toFixed(2) + '</span></div>';
+  }
+  if ($("#bp-sample-acct")) {
+    $("#bp-sample-acct").addEventListener("change", () => {
+      renderBillLedger();
+      $("#bp-receipt").hidden = true;
+    });
+    $("#bp-submit-btn").addEventListener("click", () => {
+      const acctId = $("#bp-sample-acct").value;
+      const acct = D.billAccounts[acctId];
+      const total = acct.lines.reduce((s, l) => s + l.amount, 0);
+      const conf = "ARN-PAY-" + Math.floor(100000 + Math.random() * 900000);
+      $("#bp-receipt").innerHTML =
+        '<strong>Demo Payment Confirmation: ' + conf + '</strong><br>' +
+        'Account: <strong>' + esc(acctId) + '</strong> (' + esc(acct.address) + ')<br>' +
+        'Amount: <strong>$' + total.toFixed(2) + '</strong> via ' + esc($("#bp-method").value) + '<br>' +
+        'AutoPay: <strong>' + ($("#bp-autopay").checked ? "Enrolled (Monthly)" : "One-time payment") + '</strong><br>' +
+        '<span class="muted" style="color:#166534">Prototype walkthrough only — no real payment was processed.</span>';
+      $("#bp-receipt").hidden = false;
+    });
+    $("#bp-reset-btn").addEventListener("click", () => {
+      $("#bp-receipt").hidden = true;
+    });
+    renderBillLedger();
+  }
+  if ($("#resident-alert-form")) {
+    $("#resident-alert-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = $("#ra-email").value.trim();
+      if (!email) {
+        $("#ra-status").textContent = "Please enter an email address to subscribe.";
+        return;
+      }
+      const checked = $$("input[type=checkbox]:checked", $("#resident-alert-form")).map(c => c.value);
+      $("#ra-status").textContent = "Subscribed " + email + " to " + (checked.length || 1) + " Arnold alert topic(s) (Interactive Demo).";
+    });
+  }
 
   // ---------- Initial Render ----------
   renderHomeNews();

@@ -472,3 +472,158 @@ window.ARNOLD_DATA = {
     }
   ]
 };
+
+
+window.ARNOLD_DATA.recCenter = {
+  id: "rec-center",
+  icon: "🏊",
+  name: "Arnold Recreation Center",
+  lead: "Parks & Recreation Flagship Facility • 1695 Missouri State Rd, Arnold, MO 63010",
+  phone: "(636) 282-2380",
+  address: "1695 Missouri State Rd, Arnold, MO 63010",
+  hours: "Mon–Fri 5:30 AM – 9:00 PM • Sat 7:00 AM – 7:00 PM • Sun 10:00 AM – 6:00 PM",
+  summary: "The Arnold Recreation Center serves Jefferson County families year-round with an indoor leisure pool, summer outdoor aquatics center, full fitness floor, elevated walking track, double gymnasium, and reservable banquet rooms.",
+  amenities: [
+    { title: "Indoor Leisure Pool & 2-Story Slide", desc: "Zero-depth entry, lazy river current channel, vortex pool, lap lanes, and year-round swim lessons." },
+    { title: "Outdoor Aquatics Center (Seasonal)", desc: "Summer competition lanes, diving well, water slides, and family splash features." },
+    { title: "Fitness Center & Elevated Track", desc: "Cardio machines, selectorized & free weights, group exercise studio, and cushioned indoor walking/running track." },
+    { title: "Double Gymnasium & Banquet Rooms", desc: "Open indoor Pickleball, Little Shooters youth basketball leagues, and multi-room community event rentals." }
+  ],
+  membershipRates: {
+    resident: { individual: { monthly: 34, annual: 365 }, family: { monthly: 58, annual: 625 }, senior: { monthly: 24, annual: 255 }, dayPass: 7 },
+    nonresident: { individual: { monthly: 48, annual: 515 }, family: { monthly: 82, annual: 880 }, senior: { monthly: 34, annual: 365 }, dayPass: 10 }
+  },
+  programs: [
+    { id: "prog-1", category: "Youth Sports", title: "Little Shooters Youth Basketball (Ages 4–12)", schedule: "Saturdays, Jan 9 – Feb 27, 2027", fee: "$65 Resident / $80 Non-Resident", spots: "14 spots open" },
+    { id: "prog-2", category: "Adult Fitness", title: "Open Indoor Pickleball Sessions", schedule: "Mon / Wed / Fri • 12:00 PM – 2:00 PM", fee: "Included with Membership or Day Pass", spots: "Drop-in welcome" },
+    { id: "prog-3", category: "Aquatics", title: "Winter Learn-to-Swim (Levels 1–4)", schedule: "Tue & Thu Evenings • 5:30 PM – 7:00 PM", fee: "$55 Resident / $70 Non-Resident", spots: "8 spots open" },
+    { id: "prog-4", category: "Aquatics", title: "Aqua Aerobics & Water Walking", schedule: "Mon–Fri • 8:30 AM – 9:30 AM", fee: "Included with Membership", spots: "Open enrollment" },
+    { id: "prog-5", category: "Community", title: "Coffee with Veterans & Senior Social", schedule: "Last Tuesday Monthly • 9:00 AM – 11:00 AM", fee: "Free (Community Room)", spots: "No registration needed" },
+    { id: "prog-6", category: "Youth Sports", title: "Spring Youth Soccer & T-Ball Early Bird", schedule: "Registration Opens Feb 1, 2027", fee: "$60 Resident / $75 Non-Resident", spots: "Waitlist & alerts open" }
+  ]
+};
+
+window.ARNOLD_DATA.billAccounts = {
+  "ARN-48219": {
+    holder: "Illustrative Residential Account",
+    address: "2145 Jeffco Blvd, Arnold, MO 63010",
+    cycle: "Nov 15 – Dec 15, 2026",
+    dueDate: "Jan 15, 2027",
+    lines: [
+      { label: "Metropolitan St. Louis / Arnold Sewer Service", amount: 54.80 },
+      { label: "Weekly Curbside Trash & Recycling Collection", amount: 23.45 },
+      { label: "Stormwater Infrastructure Maintenance Fee", amount: 4.50 }
+    ]
+  },
+  "ARN-51042": {
+    holder: "Illustrative Residential Account",
+    address: "1408 Richardson Rd, Arnold, MO 63010",
+    cycle: "Nov 15 – Dec 15, 2026",
+    dueDate: "Jan 15, 2027",
+    lines: [
+      { label: "Arnold Municipal Sewer Service", amount: 48.20 },
+      { label: "Weekly Curbside Trash & Yard Waste", amount: 26.90 },
+      { label: "Stormwater Infrastructure Maintenance Fee", amount: 4.50 }
+    ]
+  },
+  "ARN-70911": {
+    holder: "Illustrative Commercial Account",
+    address: "3820 Vogel Rd, Arnold, MO 63010",
+    cycle: "Nov 15 – Dec 15, 2026",
+    dueDate: "Jan 15, 2027",
+    lines: [
+      { label: "Commercial Sewer Usage (Tier 2)", amount: 142.60 },
+      { label: "Commercial Refuse & Cardboard Recycling", amount: 89.00 },
+      { label: "Stormwater Commercial Impervious Fee", amount: 18.40 }
+    ]
+  }
+};
+
+window.ARNOLD_DATA.deptExtras = {
+  "clerk": {
+    metrics: [
+      { label: "Council Schedule", value: "1st & 3rd Thu, 7 PM" },
+      { label: "Sunshine SLA", value: "3 Business Days" },
+      { label: "Active Boards", value: "9 Commissions" }
+    ],
+    divisions: [
+      { title: "Official Records & Ordinances", desc: "Codification of municipal ordinances, resolutions, meeting minutes, and public hearing postings." },
+      { title: "Elections & Boards Liaison", desc: "Candidate filing information, ward boundary maps, and citizen volunteer commission onboarding." }
+    ]
+  },
+  "public-works": {
+    metrics: [
+      { label: "Snow Priority Routes", value: "Jeffco & Richardson" },
+      { label: "Street Network", value: "110+ Lane Miles" },
+      { label: "Service Dispatch", value: "MyGov Tracked" }
+    ],
+    divisions: [
+      { title: "Streets & Winter Operations", desc: "Pothole repair, sidewalk ADA curb ramps, street sweeping, and 24-hour snow/ice plow dispatch." },
+      { title: "Stormwater & Sewer Engineering", desc: "MS4 watershed compliance, culvert maintenance, and Pomme Creek / Meramec River drainage projects." }
+    ]
+  },
+  "parks": {
+    metrics: [
+      { label: "Flagship Facility", value: "Arnold Rec Center" },
+      { label: "Golf Course", value: "Pomme Creek (18 Holes)" },
+      { label: "Parks & Pavilions", value: "9 City Parks" }
+    ],
+    divisions: [
+      { title: "Arnold Recreation Center & Aquatics", desc: "Indoor/outdoor pools, fitness center, youth sports, Pickleball, and banquet room rentals." },
+      { title: "Parks, Trails & Farmers Market", desc: "Arnold City Park, Ferd B. Lang Park, Flamm City Park pavilions, and Saturday Farmers Market." }
+    ]
+  },
+  "police": {
+    metrics: [
+      { label: "Emergency", value: "Dial 911" },
+      { label: "Non-Emergency", value: "(636) 296-3204" },
+      { label: "Animal Control", value: "Daily Found Pets" }
+    ],
+    divisions: [
+      { title: "Patrol, Traffic & Investigations", desc: "24/7 neighborhood patrol, school resource officers, traffic safety, and vacation house watch requests." },
+      { title: "Records & Animal Control", desc: "Accident/incident report requests, fingerprinting appointments, and lost/found pet reunification." }
+    ]
+  },
+  "community-dev": {
+    metrics: [
+      { label: "Permit Portal", value: "MyGov Online" },
+      { label: "Inspection Window", value: "Next Business Day" },
+      { label: "Planning Board", value: "2nd & 4th Tuesdays" }
+    ],
+    divisions: [
+      { title: "Building Permits & Inspections", desc: "Residential decks, remodels, occupancy permits, commercial plan review, and field inspections." },
+      { title: "Planning, Zoning & Code", desc: "Conditional use permits, site plan reviews, comprehensive plan updates, and property standards." }
+    ]
+  },
+  "finance": {
+    metrics: [
+      { label: "Utility Billing", value: "24/7 Online & AutoPay" },
+      { label: "Transparency", value: "Annual ACFR & Budget" },
+      { label: "Business Licenses", value: "Annual Renewal" }
+    ],
+    divisions: [
+      { title: "Utility Billing & Licensing", desc: "Sewer and trash account setup, online bill pay, AutoPay enrollment, and Arnold business licenses." },
+      { title: "Budget, Audit & Procurement", desc: "FY2027 operating/capital budgets, open RFPs/bids, vendor registration, and financial reporting." }
+    ]
+  },
+  "court": {
+    metrics: [
+      { label: "Case Lookup", value: "Show-Me Courts" },
+      { label: "Court Location", value: "2101 Jeffco Blvd" },
+      { label: "Violations Bureau", value: "Mon–Fri 8 AM–4:30 PM" }
+    ],
+    divisions: [
+      { title: "Traffic & Municipal Violations", desc: "Online ticket payment eligibility, court date lookup, and continuance procedures under Missouri Rule 37." },
+      { title: "Court Clerk & Records", desc: "Docket schedules, attorney entry of appearance instructions, and certified disposition requests." }
+    ]
+  }
+};
+
+window.ARNOLD_DATA.agendaExtras = {
+  "ag-2027-01": { packetPages: "48 pages (Accessible PDF)", voteStatus: "Scheduled — Public Comment Open", staffMemo: "City Administrator recommends first reading of Bill Nos. 2914–2916 covering MoDOT Jeffco Blvd pedestrian cost-share, Meramec Riverfront trailhead lighting, and MyGov annual renewal." },
+  "ag-2026-12a": { packetPages: "36 pages (Approved Minutes)", voteStatus: "Approved 8–0", staffMemo: "Council accepted the November 2026 Winter Storm Post-Incident Report and adopted Ordinances 19.44 and 19.45 preserving resident discounts at Arnold Recreation Center." },
+  "ag-2027-02": { packetPages: "22 pages (Staff Report + Site Plan)", voteStatus: "Public Hearing Scheduled", staffMemo: "Community Development recommends conditional approval of PC-2027-01 subject to Richardson Rd turn-lane striping and stormwater detention verification." },
+  "ag-2026-11": { packetPages: "18 pages (Approved Minutes)", voteStatus: "Approved 6–0", staffMemo: "Parks Board reviewed record 2026 Arnold Farmers Market attendance (42 vendors) and confirmed Pomme Creek Golf Course cart path resurfacing completion on Holes 4–9." },
+  "ag-2026-10": { packetPages: "14 pages (Hearing Packet)", voteStatus: "Variance Granted 4–1", staffMemo: "Board of Adjustment recorded findings of practical difficulty due to irregular lot geometry and approved a 3-foot side-yard setback variance." },
+  "ag-2025-12": { packetPages: "64 pages (Adopted Plan & Ord. 18.92)", voteStatus: "Adopted 8–0", staffMemo: "Establishes prioritized stormwater capital improvements across Pomme Creek and Meramec River tributaries for FY2026–FY2030." }
+};

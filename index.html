@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23163A63'/%3E%3Cpath d='M16 7l8 7v8H8v-8l8-7z' stroke='%23F8FAFC' stroke-width='2' fill='none'/%3E%3Crect x='14' y='16' width='4' height='4' fill='%23C99738'/%3E%3C/svg%3E" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -152,7 +153,7 @@
             </dl>
             <div class="hero__card-actions">
               <button type="button" class="btn btn--gold btn--sm" data-nav="forms" data-form-tab="request">Report a Concern</button>
-              <button type="button" class="btn btn--outline-light btn--sm" id="open-pay-modal">Quick Bill Pay</button>
+              <button type="button" class="btn btn--outline-light btn--sm" id="open-pay-modal" data-nav="forms" data-form-tab="billpay">Quick Bill Pay</button>
             </div>
           </aside>
         </div>
@@ -362,10 +363,13 @@
       <div class="section container">
         <div class="subtabs" role="tablist" aria-label="Forms Center sections">
           <button type="button" class="subtab is-active" id="tab-btn-request" data-form-subtab="request" role="tab" aria-selected="true">
-            1. Multi-Step Service Request
+            1. Report a Concern (MyGov)
           </button>
           <button type="button" class="subtab" id="tab-btn-checklists" data-form-subtab="checklists" role="tab" aria-selected="false">
             2. Permit, License &amp; Records Wizards
+          </button>
+          <button type="button" class="subtab" id="tab-btn-billpay" data-form-subtab="billpay" role="tab" aria-selected="false">
+            3. Quick Bill Pay &amp; Resident Alerts
           </button>
         </div>
 
@@ -484,6 +488,68 @@
             <button type="button" class="pill" data-cl="pavilion" role="tab" aria-selected="false">Park Pavilion Rental</button>
           </div>
           <div class="wizard-card" id="checklist-wizard-body"></div>
+        </div>
+
+        <!-- Subtab 3: Quick Bill Pay Walkthrough & Resident Alert Signup -->
+        <div class="subtab-panel" id="panel-billpay" role="tabpanel" hidden>
+          <div class="billpay-grid">
+            <div class="wizard-card">
+              <span class="badge badge--gold">Interactive Demo — No Real Charge</span>
+              <h2 style="margin-top:8px">Sewer &amp; Trash Utility Bill Pay Walkthrough</h2>
+              <p class="muted">Look up an illustrative City of Arnold utility account, review itemized sewer and waste collection charges, enroll in AutoPay, and preview an instant payment receipt.</p>
+              <div class="form-grid-2" style="margin-top:14px">
+                <div class="form-row">
+                  <label for="bp-sample-acct">Sample Account Lookup</label>
+                  <select id="bp-sample-acct">
+                    <option value="ARN-48219">ARN-48219 — 2145 Jeffco Blvd (Residential)</option>
+                    <option value="ARN-51042">ARN-51042 — 1408 Richardson Rd (Residential)</option>
+                    <option value="ARN-70911">ARN-70911 — 3820 Vogel Rd (Small Commercial)</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="bp-method">Payment Method</label>
+                  <select id="bp-method">
+                    <option value="eCheck / ACH ($0.00 fee)">eCheck / ACH ($0.00 convenience fee)</option>
+                    <option value="Visa / Mastercard / Discover">Credit / Debit Card (Processor fee applies)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="bill-ledger" id="bp-ledger"></div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="bp-autopay" checked />
+                <span>Enroll in paperless e-Billing &amp; monthly AutoPay (cancel anytime)</span>
+              </label>
+              <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" class="btn btn--gold" id="bp-submit-btn">Preview Demo Payment &amp; Receipt</button>
+                <button type="button" class="btn btn--ghost" id="bp-reset-btn">Reset Walkthrough</button>
+              </div>
+              <div class="bill-receipt" id="bp-receipt" hidden></div>
+            </div>
+
+            <div class="wizard-card">
+              <span class="badge badge--blue">Civic Notifications</span>
+              <h2 style="margin-top:8px">Resident Alert Signup</h2>
+              <p class="muted">Receive timely Arnold notifications for snow route clearing, holiday trash delays, Meramec River flood advisories, and City Council agendas.</p>
+              <form id="resident-alert-form" novalidate>
+                <div class="form-row">
+                  <label for="ra-email">Email Address <span class="req">*</span></label>
+                  <input type="email" id="ra-email" placeholder="resident@example.com" required />
+                </div>
+                <div class="form-row">
+                  <label for="ra-phone">Mobile Number for SMS (Optional)</label>
+                  <input type="tel" id="ra-phone" placeholder="(636) 555-0194" />
+                </div>
+                <div class="alert-topics">
+                  <label class="checkbox-row"><input type="checkbox" value="Snow & Ice Emergency Routes" checked /> <span>Snow &amp; Ice Emergency Route Alerts (Public Works)</span></label>
+                  <label class="checkbox-row"><input type="checkbox" value="Trash & Recycling Delays" checked /> <span>Holiday Trash &amp; Recycling Collection Delays</span></label>
+                  <label class="checkbox-row"><input type="checkbox" value="Meramec River Flood Advisories" checked /> <span>Meramec Riverfront Flood &amp; Park Advisories</span></label>
+                  <label class="checkbox-row"><input type="checkbox" value="City Council Agendas" /> <span>City Council &amp; Planning Commission Agenda Packets</span></label>
+                </div>
+                <button type="submit" class="btn btn--primary">Subscribe to Arnold Alerts</button>
+                <p id="ra-status" class="text-ok" style="margin-top:10px;font-weight:600"></p>
+              </form>
+            </div>
+          </div>
         </div>
       </div>
     </section>
