@@ -937,3 +937,23 @@
   renderChecklistBody();
   renderCms();
 })();
+
+/* Mobile polish: move accessibility toolbar into the mobile Menu drawer */
+(function () {
+  var bar = document.querySelector(".a11y-toolbar");
+  var nav = document.getElementById("primary-nav");
+  if (!bar || !nav || !bar.parentNode) return;
+  var anchor = document.createComment("a11y-toolbar-home");
+  bar.parentNode.insertBefore(anchor, bar);
+  var mq = window.matchMedia("(max-width: 1080px)");
+  function place() {
+    if (mq.matches) {
+      if (bar.parentNode !== nav) { nav.appendChild(bar); bar.classList.add("in-drawer"); }
+    } else if (anchor.parentNode && bar.previousSibling !== anchor) {
+      anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+      bar.classList.remove("in-drawer");
+    }
+  }
+  place();
+  if (mq.addEventListener) mq.addEventListener("change", place); else if (mq.addListener) mq.addListener(place);
+})();
